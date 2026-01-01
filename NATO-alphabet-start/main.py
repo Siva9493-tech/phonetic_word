@@ -30,7 +30,14 @@ import pandas
 
 data_file=pandas.read_csv("nato_phonetic_alphabet.csv")
 phonetic_set={row.letter:row.code for (index,row) in data_file.iterrows()}
+def generate_phonetic():
+    word=input("Enter a word: ").upper()
+    try:
+        phon_word=[phonetic_set[letter] for letter in word]
+    except KeyError:
+        print("Sorry!Only letters in the alphabets are allowed")
+        generate_phonetic()
+    else:
+        print(phon_word)
 
-word=input("Enter a word: ").upper()
-phon_word=[phonetic_set[letter] for letter in word]
-print(phon_word)
+generate_phonetic()
